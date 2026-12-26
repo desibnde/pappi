@@ -78,36 +78,35 @@
   <!-- Apna logo yahan lagao: logo.png file isi folder me rakho -->
   <img class="logo" src="logo.png" alt="Logo">
 
-  <a class="join-btn" id="joinBtn"https://wa.me/6282218503588?text=I%20need%20%E2%9C%85">Join Now</a>
+  <a class="join-btn" id="joinBtn" href="https://wa.me/6282218503588?text=I%20need%20%E2%9C%85">Join Now</a>
 
   <p class="timer">Redirecting in <strong id="count">9</strong> sec</p>
 
   <script>
-    const LINK = "https://wa.me/6282218503588?text=I%20need%20%E2%9C%858"; // button wala hi link
+    const joinBtn = document.getElementById("joinBtn");
+    const LINK = joinBtn.href; // link sirf button mein badalna hai
     let seconds = 9;
-    let leadSent = false;
+    let done = false;
     const countEl = document.getElementById("count");
 
-    // Lead fire karo, phir thoda ruk ke redirect (taaki event Meta tak pahunch jaye)
-    function fireLeadAndGo() {
-      if (leadSent) return;
-      leadSent = true;
+    // Redirect; Lead sirf button click par fire hoga
+    function go(clicked) {
+      if (done) return;
+      done = true;
       clearInterval(tick);
-      try { fbq('track', 'Lead'); } catch (e) {}
+      if (clicked) { try { fbq('track', 'Lead'); } catch (e) {} }
       setTimeout(() => { window.location.href = LINK; }, 500);
     }
 
-    // Button click par
-    document.getElementById("joinBtn").addEventListener("click", (e) => {
+    joinBtn.addEventListener("click", (e) => {
       e.preventDefault();
-      fireLeadAndGo();
+      go(true);
     });
 
-    // 9 sec timer khatam hone par
     const tick = setInterval(() => {
       seconds--;
       countEl.textContent = seconds;
-      if (seconds <= 0) fireLeadAndGo();
+      if (seconds <= 0) go(false);
     }, 1000);
   </script>
 
