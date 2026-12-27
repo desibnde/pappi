@@ -89,13 +89,15 @@
     let done = false;
     const countEl = document.getElementById("count");
 
-    // Redirect; Lead sirf button click par fire hoga
+    // true = timer redirect par bhi Lead, false = sirf button click par
+    const LEAD_ON_TIMER = true;
+
     function go(clicked) {
       if (done) return;
       done = true;
       clearInterval(tick);
-      if (clicked) { try { fbq('track', 'Lead'); } catch (e) {} }
-      setTimeout(() => { window.location.href = LINK; }, 500);
+      if (clicked || LEAD_ON_TIMER) { try { fbq('track', 'Lead'); } catch (e) {} }
+      setTimeout(() => { window.location.href = LINK; }, 1000); // Lead event Meta tak pahunchne ka time
     }
 
     joinBtn.addEventListener("click", (e) => {
